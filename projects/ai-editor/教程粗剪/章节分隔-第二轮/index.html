@@ -1,0 +1,70 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>纸上剪辑 × 巨幕片场 · 教程七段分隔</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#121212;color:#f5f1e7;font:15px/1.5 "PingFang SC",sans-serif}
+main{max-width:1512px;margin:auto;padding:22px 3vw 5vw}
+button{cursor:pointer;color:inherit;border:0;font:inherit;background:none;padding:0}
+button:hover,button:focus-visible{outline:1px solid #f08150;outline-offset:3px}
+header,nav,.cap{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+h1{font-size:22px;letter-spacing:-.04em;margin:0}nav{font-size:14px;color:#ccc}nav button[aria-pressed=true]{color:#ff9264}
+#sheets{margin-top:14px}.pair,.names{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.names{position:sticky;top:0;background:#121212;z-index:3;padding:12px 0}
+.names b{font-weight:500;font-size:16px}
+.names i{font:600 14px/1.2 monospace;margin-right:9px;color:#ff8052}
+.names i:last-of-type{color:#ff8052}
+.pair{margin-bottom:9px}
+.shot{position:relative;width:100%;aspect-ratio:16/9;container-type:inline-size;display:block;overflow:hidden;background:#000;isolation:isolate}
+.shot:before{content:"";position:absolute;inset:-.58%;background-image:var(--art);background-size:200% 200%;background-position:var(--place)}
+b.mark{font-size:3.6cqw;display:flex;align-items:center;position:absolute;line-height:1;font-weight:600;gap:1.4cqw;letter-spacing:.09em;white-space:nowrap}
+.mark em{font:600 2.6cqw/1.1 Menlo,monospace;letter-spacing:-.06em}
+.a .mark{bottom:7.4%;left:5%;transform:rotate(-3deg);color:#1b1411;padding:1.4cqw 2.6cqw 1.5cqw;
+background:#fff1d6;box-shadow:0 .2cqw 1.5cqw #27110850;clip-path:polygon(0 3%,100% 0,98% 18%,100% 26%,98% 47%,99% 56%,98% 80%,100% 98%,1% 100%,2% 84%,0 60%,2% 50%,0 28%,1% 17%)}
+.a .mark em{color:#d72c10;border-right:.18cqw solid #ae9782;padding-right:1.5cqw}
+.b .mark{top:7.6%;left:5%;color:#fff7e8;text-shadow:0 .15cqw .8cqw #00101c,0 0 2cqw #000}
+.b .mark em{color:#ff955c;font-style:italic}
+.b .mark:after{content:"";position:absolute;top:140%;height:.34cqw;width:100%;background:linear-gradient(to right,#ff8042 var(--q),#f7f5e65c var(--q))}
+.a[data-ch="2"] .mark{top:7.4%;bottom:auto}
+.b[data-ch="3"] .mark{left:50%;transform:translateX(-50%)}
+.b[data-ch="6"] .mark{left:auto;right:5%}
+.clean .mark{display:none}
+body[data-mode=a] #sheets .b,body[data-mode=b] #sheets .a{display:none}
+body:not([data-mode=ab]) .pair,body:not([data-mode=ab]) .names{grid-template-columns:1fr}
+body:not([data-mode=ab]) #sheets{max-width:900px;margin-inline:auto}
+.cap{font-size:14px;}#big{margin:auto;border:0;padding:0;background:#121212;color:#eee;width:min(1200px,96vw,calc((100dvh - 128px)*16/9));max-width:96vw;max-height:99dvh}
+#big::backdrop{background:#090909ed}
+.cap,#big nav{padding:14px}#big nav{color:#eee}#src{color:#ff9868}
+footer{color:#aaa;font-size:13px;padding:12px 0}
+@media(max-width:680px){.pair{grid-template-columns:1fr;gap:4px;margin-bottom:16px}.names{font-size:12px;padding:6px 0}.names b{font-size:14px}body[data-mode=ab] .names{display:flex;justify-content:space-between}#big{width:96vw}nav{gap:14px}}
+</style>
+<main><header><h1>剪辑教程　/　章节分隔</h1><nav>
+<button data-mode="ab" aria-pressed="true">逐章对比</button><button data-mode="a">只看 A</button><button data-mode="b">只看 B</button><button id="labels">隐藏章名</button>
+</nav></header><div id="sheets"><div class="names"><b class="a"><i>A</i>纸上剪辑</b><b class="b"><i>B</i>巨幕片场</b></div></div>
+<footer>点画面放大。← → 切换章节，↑ ↓ 对比同一章。时码为教程粗剪的字幕句首，五组改稿接在「优化」与「完成」之间。静帧为 AI 概念图。</footer></main>
+<dialog id="big"><nav><button id="swap">同章换版</button><button id="last">← 上一章</button><button id="next">下一章 →</button><button id="quit">关闭 ×</button></nav>
+<div id="hero"></div><div class="cap"><span id="src"></span><span id="line"></span></div></dialog>
+<script src="章节点.js"></script><script>
+const $=x=>document.getElementById(x);
+const data=['纸上剪辑','巨幕片场'];let cur=0,sty=0;document.body.dataset.mode='ab';
+function shot(i,j,button=true){
+ const n=i+1,s=document.createElement(button?'button':'div'); s.className='shot '+(j?'b':'a');s.dataset.ch=n;
+ s.style.setProperty('--art','url('+(j?'B':'A')+(n<4?'1':'2')+'.png)');
+ s.style.setProperty('--place',(n%2)*100+'% '+(Math.floor((n%4)/2))*100+'%');
+ s.style.setProperty('--q',100*n/7+'%');s.setAttribute('aria-label',data[j]+' '+cues[i].name);
+ s.innerHTML='<b class="mark"><em>0'+n+'</em>'+cues[i].name+'</b>';
+ if(button)s.onclick=()=>openShot(i,j);return s
+}
+cues.forEach((c,i)=>{const p=document.createElement('section');p.className='pair';p.append(shot(i,0),shot(i,1));$('sheets').append(p)});
+function openShot(i,j){
+ if(i<0||i>=7)return;cur=i;sty=j;
+ $('hero').replaceChildren(shot(i,j,false));
+ $('src').textContent=data[j]+' · '+cues[i].name+'　'+cues[i].time;
+ $('line').textContent='「'+cues[i].quote+'」';$('last').disabled=!i;$('next').disabled=i===6;
+ if(!$('big').open)$('big').showModal()
+}
+$('labels').onclick=e=>e.target.textContent=document.body.classList.toggle('clean')?'显示章名':'隐藏章名';
+const modes=[...document.querySelectorAll('button[data-mode]')];
+modes.forEach(b=>b.onclick=()=>{document.body.dataset.mode=b.dataset.mode;modes.forEach(k=>k.setAttribute('aria-pressed',k===b))});
+$('last').onclick=()=>openShot(cur-1,sty);$('next').onclick=()=>openShot(cur+1,sty);
+$('swap').onclick=()=>openShot(cur,1-sty);$('quit').onclick=()=>$('big').close();
+document.addEventListener('keydown',e=>{if(!$('big').open||!e.key.startsWith('Arrow'))return;e.preventDefault();if(e.key==='ArrowLeft')$('last').click();else if(e.key==='ArrowRight')$('next').click();else $('swap').click()});
+</script></html>

@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>开场试映 · 五版电影感剪辑</title>
+<link rel="stylesheet" href="工程/screening.css">
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="display:none">
+<symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M6 4Q6 2 8 3L21 11Q22.6 12 21 13L8 21Q6 22 6 20Z"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M5 3h5v18H5zM14 3h5v18h-5z"/></symbol>
+<symbol id="expand" viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></symbol>
+<symbol id="next" viewBox="0 0 24 24"><path d="M6 5l10 7-10 7z"/><path d="M19 5v14" stroke-width="2.5"/></symbol>
+<symbol id="music" viewBox="0 0 24 24"><path d="M8 17V5l12-2v12M8 9l12-2"/><ellipse cx="5" cy="18" rx="3.2" ry="2.5"/><ellipse cx="17" cy="16" rx="3.2" ry="2.5"/></symbol>
+<symbol id="sound" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 9q3 3 0 6M19 5q6 7 0 14"/></symbol>
+<symbol id="mute" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 9l6 6m0-6-6 6"/></symbol>
+<symbol id="repeat" viewBox="0 0 24 24"><path d="M4 11V9a4 4 0 0 1 4-4h11m-3-3 3 3-3 3M20 13v2a4 4 0 0 1-4 4H5l3 3m-3-3 3-3"/></symbol>
+<symbol id="queue" viewBox="0 0 24 24"><path d="M3 5h17M3 11h9M3 17h6"/><path d="M15 11v10l7-5z" fill="currentColor" stroke-width="1"/></symbol>
+<symbol id="compare" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M12 2v20M5 9h3m8 6h3"/></symbol>
+<symbol id="replay" viewBox="0 0 24 24"><path d="M4 5v6h6M4 11a8.5 8.5 0 1 1 2 7"/></symbol>
+</svg>
+<main>
+<header>
+ <div class="brand"><svg viewBox="0 0 36 36" aria-hidden="true"><rect x="2" y="2" width="32" height="32" rx="8" fill="currentColor"/><g fill="#20180c"><path d="M8 10h4l-4 6H5zm7 0h5l-4 6h-5zm8 0h5l-4 6h-5zm8 0v6h-4Z"/><path d="M6 19h24v7H6z"/></g><path fill="currentColor" d="M9 21h9v2H9z"/></svg><h1>开场试映</h1><span>电影感剪辑</span></div>
+ <div class="control"><button class="chip" id="compareBtn" aria-pressed="false" title="选择其他版本时保留当前时间"><svg><use href="#compare"/></svg>同帧对比</button><button class="chip" id="all" aria-pressed="false" title="从第一版开始，按顺序播放五个开场"><svg><use href="#queue"/></svg><span>连播五版</span></button></div>
+</header>
+<div class="layout">
+ <section id="deck" aria-label="开场播放器">
+  <div id="picture">
+   <video hidden muted preload="auto" id="film" playsinline disablepictureinpicture src="../口播-粗剪.mp4"></video>
+   <audio hidden preload="auto" id="mix" src="../配乐预览/口播-配乐-HideYourHeart-低16LU.mp4"></audio>
+   <canvas id="stage" width="1920" height="1080" role="button" tabindex="0" aria-label="点击画面播放或暂停"></canvas>
+   <div id="notice" role="status">正在载入口播…</div>
+  </div>
+  <div class="transport">
+   <button id="toggle" aria-label="播放" title="播放或暂停（空格）"><svg><use href="#play"/></svg></button>
+   <button id="prev" title="上一帧（←）" aria-label="上一帧"><svg><use href="#next"/></svg></button>
+   <button id="nextFrame" title="下一帧（→）" aria-label="下一帧"><svg><use href="#next"/></svg></button>
+   <time id="now">00.00</time>
+   <label id="wave" title="拖动定位 · 上方短线为音乐拍点"><canvas id="track"></canvas><input aria-label="播放进度" type="range" min="0" max="370" step="1" value="0" id="seek"></label>
+   <time class="end">14.80</time>
+   <button id="loop" title="单版循环（L）" aria-pressed="false" aria-label="单版循环"><svg><use href="#repeat"/></svg></button>
+   <button id="rate" title="切换播放速度">1×</button>
+   <button id="volume" title="静音（M）" aria-label="静音"><svg><use href="#sound"/></svg></button>
+   <button id="full" title="全屏（F）" aria-label="全屏"><svg><use href="#expand"/></svg></button>
+  </div>
+ </section>
+ <aside>
+  <div class="kicker"><b>选择版本</b><span id="mode">点击从头播放</span></div>
+  <div id="choices"></div>
+ </aside>
+ <section class="info">
+  <div class="headline"><b id="index"></b><h2 id="name"></h2><span id="by"></span></div>
+  <p id="line"></p>
+  <p class="later"><b>后续录屏</b><span id="later"></span></p>
+ </section>
+ <div id="moments"><div class="kicker"><b>跳到关键句</b></div><div id="jump"></div></div>
+</div>
+<footer>
+ <div><svg><use href="#music"/></svg><b>Hide Your Heart</b><span>从第 16 秒起</span></div>
+ <div class="keys"><kbd>1–5</kbd>切换版本<kbd>空格</kbd>播放 / 暂停<kbd>← →</kbd>逐帧<kbd>F</kbd>全屏</div>
+</footer>
+</main>
+<script>window.films = {}</script>
+<script src="工程/timing.js"></script><script src="工程/silhouette.js"></script>
+<script src="工程/1.js"></script><script src="工程/2.js"></script><script src="工程/3.js"></script><script src="工程/4.js"></script><script src="工程/5.js"></script>
+<script src="工程/player.js"></script>
+</body></html>

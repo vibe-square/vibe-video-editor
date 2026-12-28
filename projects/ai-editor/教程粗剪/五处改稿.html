@@ -1,0 +1,32 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>五处改稿 · 字里有戏</title>
+<link rel="stylesheet" href="五处改稿/审片.css">
+<main>
+<header><h1><i></i>五处改稿 <small>字里有戏</small></h1><div class="tools"><button id="gallery">当时的截图</button><button id="context">连前后口播看</button><button class="gold" id="all">▶ 连播五组</button></div></header>
+<section id="deck">
+<div id="stage"><canvas width="1920" height="1080" id="screen" aria-label="左侧为改前，右侧为改后"></canvas><span id="status">正在载入原片和分镜…</span></div>
+<div class="transport"><button id="play" title="播放或暂停（空格）" aria-label="播放">▶</button><time id="clock">00:00</time><input type="range" min="0" max="609" id="seek" step="1" value="0" aria-label="播放进度"><time>00:24</time><button id="still" title="查看同一帧">看关键帧</button><button id="loop" aria-pressed="false" title="循环当前组（L）">循环</button><button id="mute" aria-pressed="false">静音</button><button id="full" title="全屏（F）" aria-label="全屏">⛶</button></div>
+</section>
+<nav aria-label="从任意一组播放" id="chapters"></nav>
+<footer><span>空格 播放 / 暂停　 ·　 ← → 逐帧　 ·　 点击章节从该组开始</span><span>插入点　05:45.24　／　片段　17.68 秒</span></footer>
+<audio id="sound" preload="auto" src="五处改稿/审片原声.wav"></audio>
+</main>
+<dialog id="proofs"><header><h2>当时的审片截图</h2><button id="close">返回片段　×</button></header>
+<p>下方是当时保存的原图。时间按片头原片计算，点击图片可查看原尺寸。</p><div id="pairs"></div></dialog>
+<script src="五处改稿/分镜.js"></script>
+<script src="../粗剪与选样/01字里有戏/工程/timing.js"></script>
+<script src="../粗剪与选样/01字里有戏/工程/silhouette.js"></script>
+<script src="../粗剪与选样/01字里有戏/工程/sources.js"></script>
+<script src="../粗剪与选样/电影感试映/工程/1-红叉版.js"></script>
+<script>window.redCross=window.films[1];window.styles={};</script>
+<script src="../粗剪与选样/01字里有戏/工程/第二版/opening.js"></script>
+<script src="../粗剪与选样/01字里有戏/工程/第二版/author.js"></script>
+<script src="../粗剪与选样/01字里有戏/工程/第二版/desk.js"></script>
+<script src="../粗剪与选样/01字里有戏/工程/第二版/reveal.js"></script>
+<script src="../粗剪与选样/01字里有戏/工程/第二版/film.js"></script>
+<script src="../粗剪与选样/01字里有戏/工程/第二版/slate.js"></script>
+<script src="../粗剪与选样/03闯关审片/实时工程/intro.js"></script>
+<script src="../粗剪与选样/03闯关审片/实时工程/tail.js"></script>
+<script src="../粗剪与选样/01字里有戏/工程/第三版/paper.js"></script>
+<script src="../粗剪与选样/01字里有戏/工程/第三版/cuts.js"></script>
+<script src="五处改稿/分镜回放.js"></script><script src="五处改稿/对比.js"></script></html>

@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>配乐试听 · AI 剪辑</title>
+<style>
+*{box-sizing:border-box} :root{color-scheme:dark;--base:#101112;--card:#1a1b1d;--line:#303134;--w:#f6f6f2;--mut:#a2a4aa;--a:#d3fa68}
+body{margin:0;background:var(--base);color:var(--w);font:14px/1.45 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif}
+button,input,a{font:inherit;color:inherit;cursor:pointer}button{background:none;border:0;padding:0}button:disabled,input:disabled{cursor:default;opacity:.4}a{text-decoration:none}a:hover,button:not(:disabled):hover{filter:brightness(1.16)}:focus-visible{outline:2px solid var(--a);outline-offset:3px}
+svg{display:block;flex-shrink:0}.flex,button,a{display:flex;align-items:center;gap:8px}.between{justify-content:space-between}.grow{flex:1;min-width:0}.truncate{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mut,small{color:var(--mut)}small{font-size:12px}h1,h2,p{margin:0}h1{font-size:21px;letter-spacing:.03em}h2{font-size:17px}b,strong{font-weight:600}.mono,output{font-variant-numeric:tabular-nums}
+.wrap{width:min(1440px,94%);margin:auto}header{height:84px}.logo{color:var(--a);margin-right:4px}.logo svg{width:35px;height:35px}.project{margin-left:14px;border-left:1px solid #414347;padding-left:20px;font-size:13px}.btn{padding:10px 16px;border-radius:9px;background:#303236;font-weight:500;white-space:nowrap}.primary{background:var(--a);color:#141609;font-weight:650}.buttonicon{width:34px;height:34px;display:grid;place-items:center;border-radius:8px;color:#bbbdc2;flex-shrink:0}.buttonicon:hover,.barBtn:hover{background:#ffffff12;color:white}#count{margin-right:10px;font-size:13px}
+main{display:grid;grid-template-columns:minmax(0,1.24fr) minmax(490px,1fr);gap:22px;align-items:start}.box{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.stage{position:relative;aspect-ratio:16/9;background:#050506;cursor:pointer}.stage video{display:block;width:100%;height:100%;position:absolute;inset:0}.tag{font-size:12px;position:absolute;top:14px;left:14px;background:#08090adc;padding:6px 11px;border-radius:7px;pointer-events:none;color:#f2f3ef}.tag i{display:block;border-radius:50%;height:7px;width:7px;background:var(--a)}.go{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:58px;height:58px;display:grid;place-items:center;border:1px solid #ffffff66;background:#1010109c;backdrop-filter:blur(9px);border-radius:50%;pointer-events:none}
+.transport{padding:15px 19px 14px}.wave{position:relative;height:40px;margin-bottom:10px}.wave svg{width:100%;height:100%}.wave input{position:absolute;width:100%;height:100%;inset:0;opacity:0;margin:0}.wave:focus-within{outline:1px solid var(--a)}#needle{position:absolute;height:100%;width:2px;background:var(--a);top:0;left:0;pointer-events:none}#play{background:var(--w);color:#151619;border-radius:50%;width:36px;height:36px;justify-content:center}#time{min-width:58px;text-align:right}.on{color:var(--a)!important}.barBtn{padding:7px 9px;font-size:13px;border-radius:8px;color:var(--mut)}
+.mix{margin-top:16px;padding:20px 22px}.mixhead{gap:14px}.cover{width:42px;height:42px;flex-shrink:0;border-radius:8px;overflow:hidden}.cover svg{width:100%;height:100%}#art{height:58px;width:58px;border-radius:10px}#song{font-size:19px}#info{font-size:13px;margin-top:3px}.meta{font-size:12px;text-align:right}.controls{display:grid;grid-template-columns:1fr 1fr;gap:8px 25px;margin:17px 0}.level{font-size:13px;display:flex;gap:10px;align-items:center;white-space:nowrap}.level input{min-width:20px;flex:1;width:50px}.level output{font-size:12px;width:35px;text-align:right;color:#d3d4d7}
+input[type=range]:not(#seek){appearance:none;background:linear-gradient(to right,var(--a) 0 var(--pc),#414349 var(--pc) 100%);border-radius:20px;height:5px;margin:0}input[type=range]::-webkit-slider-thumb{appearance:none;background:#f7f8f3;width:13px;height:13px;border-radius:50%}input[type=range]::-moz-range-thumb{background:#f7f8f3;width:13px;height:13px;border:0;border-radius:50%}
+.offset{border-top:1px solid var(--line);padding-top:14px;font-size:13px;gap:12px}.offset input{flex:1;min-width:40px}.offset output{min-width:46px;text-align:right}#note{font-size:13px;line-height:1.7;margin:12px 0;color:#c3c5c8;overflow-wrap:anywhere}.smallbtn{padding:8px 12px;font-size:13px;border-radius:8px;white-space:nowrap;background:#2a2c2f}.smallbtn:hover{background:#383a3e}#open{color:var(--a)}#remove{margin-left:1px}
+.list{padding:0 12px 10px}.listtop{padding:19px 9px 15px}.tabs{background:#111214;padding:4px;border-radius:10px;gap:1px}.tabs button{padding:5px 13px;font-size:13px;color:var(--mut);border-radius:7px}.tabs .sel{color:white;background:#343639}#num{font-size:14px;color:var(--mut);font-weight:400;margin-left:6px}
+.track{position:relative;display:flex;gap:0;align-items:center;padding:10px 7px 10px 11px;border-radius:11px;border:1px solid transparent}.track+.track:not(.active):not(.active + .track):before{content:"";position:absolute;left:12px;right:12px;height:1px;background:#ffffff0e;top:-1px}.track:hover{background:#242629}.track.active{background:#282f21;border-color:#566740}.track.active .name,.track.active .bpm{color:var(--a)}.row{display:grid;grid-template-columns:42px minmax(0,1fr) 92px 48px;gap:12px;flex:1;min-width:0;text-align:left}.name{font-size:14.5px;font-weight:600;display:block;line-height:1.55}.artist{font-size:12px;display:block;color:var(--mut);margin-top:2px}.genre{font-size:12px;color:#c6c7cc;line-height:1.25;text-align:right}.genre small{display:block;font-size:11px;margin-top:4px;color:#929599}.bpm{font-size:17px;font-weight:600;line-height:1.1;text-align:center}.bpm small{display:block;font-size:10px;letter-spacing:.07em;font-weight:400;margin-top:4px}.row .cover{position:relative}.badge{position:absolute;inset:0;background:#0708079c;color:white;display:none;align-items:center;justify-content:center}.badge svg{width:20px;height:20px}.track:hover .badge,.active .badge{display:flex}.ready{display:inline-block;width:6px;height:6px;background:var(--a);border-radius:50%;margin-right:5px;vertical-align:2px}.link{margin-left:5px;color:#a9abae}.foot{margin:15px 0 34px;font-size:12px;color:var(--mut);line-height:1.9}.foot a{color:#ddd;display:inline;text-decoration:underline;text-underline-offset:3px}.foot summary{cursor:pointer}.foot p{margin-top:3px}.hint{padding:10px 11px 6px;font-size:12px;line-height:1.75;color:var(--mut)}.hint b{color:#e6e7e2}
+#toast{position:fixed;z-index:10;max-width:90%;left:50%;transform:translateX(-50%);bottom:20px;background:#f2f3ed;color:#111;padding:11px 18px;box-shadow:0 8px 38px #0007;border-radius:10px;font-size:14px}#drop{position:fixed;inset:8px;border-radius:20px;border:2px dashed var(--a);display:grid;place-items:center;background:#141613ee;color:var(--a);z-index:11;font-size:22px;pointer-events:none}
+dialog{background:var(--card);color:var(--w);border:1px solid var(--line);border-radius:15px;width:min(92vw,530px);padding:22px}dialog::backdrop{background:#050608bc}select{max-width:100%;background:#292b2e;padding:10px;border-radius:6px;color:white;font:inherit}dialog p{margin:14px 0 5px;overflow-wrap:anywhere}dialog .flex{margin-top:18px;justify-content:end}[hidden]{display:none!important}
+@media(min-width:1051px){.left{position:sticky;top:14px}}
+@media(max-width:1180px){main{gap:14px;grid-template-columns:minmax(0,1.1fr) minmax(440px,1fr)}.mix{padding:16px}.row{gap:8px;grid-template-columns:42px minmax(0,1fr) 75px 40px}.controls{gap:12px}.wrap{width:96%}.level{gap:5px}}
+@media(max-width:940px){.wrap{width:min(740px,95%)}main{display:block}.list{margin-top:15px}header{height:70px}.mix{margin-top:12px}.controls{gap:18px}}
+@media(max-width:580px){header{height:62px}.logo svg{width:27px;height:27px}h1{font-size:17px}.project,.wide{display:none}#count{font-size:11px;margin-right:0}.btn{padding:8px 11px;font-size:12px}.transport{padding:10px}.wave{height:32px}.controls{grid-template-columns:1fr;gap:17px}.mix{padding:13px}.meta{display:none}#art{width:44px;height:44px}#song{font-size:16px}#info{font-size:12px}.list{padding:0 5px 8px}.listtop{padding:12px 7px}.row{grid-template-columns:36px minmax(0,1fr) 65px 35px;gap:6px}.cover{width:36px;height:36px}.name{font-size:13px}.artist,.genre{font-size:11px}.genre small{font-size:10px}.track{padding:9px 2px 9px 7px}.link{margin-left:1px;width:27px}.smallbtn{font-size:12px;padding:8px}.bpm{font-size:15px}.barBtn{font-size:12px;padding:5px;gap:4px}.tabs button{padding:5px 9px}.offset{gap:6px}.tag{top:9px;left:9px;font-size:11px}.timeline{gap:5px;font-size:12px}.timeline .buttonicon{width:27px}#time{min-width:41px}.go{width:45px;height:45px}}
+</style>
+<div class="wrap">
+<header class="flex between">
+<div class="flex"><span class="logo" data-icon="wave"></span><h1>配乐试听</h1><div class="project mut">AI 剪辑　/　口播粗剪</div></div>
+<div class="flex"><span id="count" class="mut mono">已导入 0 / 10</span><button id="batch" class="btn primary"><span data-icon="upload"></span>批量导入</button></div>
+</header>
+<main>
+<section class="left">
+<div class="box">
+<div class="stage" id="stage"><video playsinline preload="auto" id="video" src="口播-02黄字重音.mp4"></video><div class="flex tag"><i></i><span id="mode">仅口播 · 未导入原曲</span></div><div id="go" data-icon="play" class="go"></div></div>
+<div class="transport">
+<div class="wave"><svg viewBox="0 0 960 100" preserveAspectRatio="none"><defs><linearGradient id="fade"><stop id="past" offset="0" stop-color="#d3fa68"/><stop id="next" offset="0" stop-color="#62656b"/></linearGradient></defs><path fill="url(#fade)" id="bars"/></svg><i id="needle"></i><input aria-label="口播进度" type="range" min="0" max="40.36" step="0.01" value="0" id="seek"></div>
+<div class="timeline flex"><button id="play" aria-label="播放"></button><button class="buttonicon" id="restart" title="从头播放" aria-label="从头播放" data-icon="reset"></button><span id="time" class="mono">00:00.0</span><span class="mut mono">/ 00:40.4</span><span class="grow"></span><button id="solo" class="barBtn" title="切换干声与混音"><span data-icon="mic"></span>仅口播</button><button id="loop" class="buttonicon" title="循环试听" data-icon="loop" aria-label="循环试听"></button><button id="full" class="buttonicon" title="全屏" data-icon="full" aria-label="全屏"></button></div>
+</div></div>
+<div class="mix box">
+<div class="flex mixhead"><div class="cover" id="art"></div><div class="grow"><h2 id="song" class="truncate"></h2><p class="mut truncate" id="info"></p></div><div class="meta"><b id="bpm"></b><br><small id="beat"></small></div></div>
+<div class="controls">
+<label class="level"><span data-icon="mic"></span>口播<input type="range" id="voice" value="100" min="0" max="100"><output></output></label>
+<label class="level"><span data-icon="music"></span><span id="musicLabel">音乐</span><input type="range" id="volume" value="18" min="0" max="100"><output></output></label>
+</div>
+<div class="flex offset"><label for="offset">音乐起点</label><input type="range" id="offset" value="0" min="0" max="0" step=".1" disabled><output id="seconds">0.0 s</output><button class="buttonicon" id="zero" title="重置音乐起点" aria-label="重置音乐起点" data-icon="reset"></button></div>
+<p id="note"></p>
+<div class="flex"><a class="smallbtn" target="_blank" rel="noopener" id="open">原曲页<span data-icon="link"></span></a><button id="one" class="smallbtn"></button><button id="remove" hidden class="buttonicon" title="移除此音频" aria-label="移除此音频" data-icon="trash"></button><span class="grow"></span><button id="swap" class="smallbtn" title="切换粗剪版本">隐藏字幕</button></div>
+</div>
+</section>
+<section class="box list"><div class="flex between listtop"><h2>候选曲目<span id="num">10</span></h2><div class="flex tabs" id="tabs"><button class="sel">全部</button><button>Phonk</button><button>Funk</button></div></div>
+<div id="rows"></div>
+<div class="hint" id="hint"><b>点击曲目直接播放</b>　带绿点的曲目会和口播同步播放，切歌时画面进度不变。右侧箭头打开原曲页。</div>
+</section>
+</main>
+<details class="foot"><summary>曲目来源、使用许可与操作说明</summary>
+<p><a target="_blank" rel="noopener" href="https://ncs.io/usage-policy">NCS</a>　推荐下载 Versions 中的 Instrumental。独立创作者在自己的视频中使用需按平台要求署名。品牌广告等用途请另核授权。</p>
+<p><a target="_blank" rel="noopener" href="https://www.unminus.com/license">Unminus</a>　允许商业和非商业视频使用，署名自愿。两家曲库的具体条件以原站为准，不能把曲目作为独立素材转售。</p>
+<p>曲风和 BPM 取自各曲目页与作者标签，未对原曲实听测拍。点击曲目右侧箭头查看来源。批量导入可使用曲名或两位序号（01–10）。仅在本浏览器保存导入文件，不上传。按空格播放或暂停，← / → 跳转 3 秒。</p>
+</details>
+</div>
+<input type="file" accept="audio/*,.wav,.mp3,.m4a,.ogg,.aac,.flac,.opus" id="files" multiple hidden>
+<dialog id="assign"><h2>匹配音频</h2><div id="choices"></div><div class="flex"><button class="btn" id="cancel">取消</button><button class="btn primary" id="confirm">确认导入</button></div></dialog>
+<div role="status" id="toast" hidden></div><div id="drop" hidden>松开以匹配曲目</div>
+<script>
+const $=id=>document.getElementById(id)
+const shapes={play:'<path d="M6 3L21 12 6 21Z" fill="currentColor" stroke="none"/>',pause:'<path d="M7 4v16M17 4v16" stroke-width="5"/>',reset:'<path d="M3 12a9 9 0 1 0 3-6.7L3 8m0-6v6h6"/>',upload:'<path d="M12 16V3m-5 5 5-5 5 5M4 14v6h16v-6"/>',link:'<path d="M5 19 19 5M6 5h13v13"/>',mic:'<rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4M9 22h6"/>',music:'<path d="M9 17V5l12-2v12M9 9l12-2"/><ellipse cx="6" cy="18" rx="3" ry="2.5"/><ellipse cx="18" cy="16" rx="3" ry="2.5"/>',loop:'<path d="M3 11V9q0-4 4-4h13l-3-3m3 3-3 3M21 13v2q0 4-4 4H4l3 3m-3-3 3-3"/>',full:'<path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/>',trash:'<path d="M3 6h18M6 6l1 15h10l1-15M9 6V3h6v3M10 10v6m4-6v6"/>',wave:'<path d="M2 10v4M7 5v14M12 2v20M17 7v10M22 10v4" stroke-width="3"/>'}
+const icon=(type,size=17)=>'<svg width="'+size+'" height="'+size+'" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none">'+shapes[type]+'</svg>'
+document.querySelectorAll('[data-icon]').forEach(e=>e.innerHTML=icon(e.dataset.icon,e.id==='go'?28:17))
+const tracks=[
+['Feel Good Funk','Syn Cole, Nakama','Brazilian Phonk',124,'NCS','feelgoodfunk','NCS 标签为 Brazilian Phonk，曲名带 Funk。124 BPM 中速，适合先试开场的推进感。NCS 只提供原版，没有纯伴奏。','feelgoodfunk','#e6fa7e'],
+['Hide Your Heart','VOLT VISION, BRIGHTDVWN','Phonk',130,'NCS','hideyourheart','暗色重拍，适合试开场反问和“全程实操”的转折。','hideyourheart','#b4a1ff'],
+['Rally Up!','Grioten, XI$OW','Brazilian Phonk',131,'NCS','rallyup','追逐感强，试一下连续列举剪辑步骤时的推进感。','rallyup','#ff865c'],
+['Sky Verse','Yarimov, Luuna, Lieless','Future Trap · Phonk',116,'NCS','SkyVerse','NCS 标签含 Future Trap、Jersey Club 和 Phonk。116 BPM 是这批里较慢的，适合给密集口播留空间。NCS 只提供原版。','skyverse','#72cde7'],
+['FAVHELLA','ANGELPLAYA, T-Mass feat. Mc Guidanny','Brazilian Phonk',132,'NCS','favhella','巴西 Phonk，重拍鲜明。优先试纯伴奏以避开原版人声。','favhella','#ffafc9'],
+['Dangerous','VOLT VISION, Beneath My Shade','Phonk',134,'NCS','vv_dangerous','悬念感和重拍，适合衬托前半段的提问。请选择这组艺人的伴奏版。','dangerous','#ffcb63'],
+['Bad Habit (Phonk Version)','Jéja feat. Zaug','Phonk',145,'NCS','badhabit-phonk','偏暗的高速节奏。可以按 72.5 BPM 的半拍感比较字幕切换。','badhabit','#86e4b6'],
+['PSYCHOPATHIC','ANGELPLAYA','Phonk',146,'NCS','psychopathic','强烈、紧张的重拍。建议降低音乐音量，检查是否遮住句尾。','psychopathic','#fd7467'],
+['TAKE THE SKY','crysstales, DJ YHR, HRXSTAL','Phonk · Trap',140,'NCS','takethesky','NCS 标签含 Phonk、Trap 和 Nu-Jazz。140 BPM 偏快，适合测试快节奏剪辑。NCS 只提供原版。','takethesky','#c0b1ed'],
+['Athon','Hilton Wright II','Electro Funk',80,'Unminus','athon','主分类为 Hip Hop / R&B，作者标签含 Electro Funk、器乐和 slap bass。适合试低速重低音。','athon','#79dbd5']
+].map(([title,artist,genre,bpm,source,slug,desc,key,color],i)=>({title,artist,genre,bpm,source,slug,desc,key,color,i,id:String(i+1).padStart(2,'0'),group:genre.includes('Phonk')?'Phonk':'Funk',file:({'feelgoodfunk':'music/01-feelgoodfunk.mp3','SkyVerse':'music/04-skyverse.mp3','takethesky':'music/09-takethesky.mp3','hideyourheart':'music/02-hideyourheart.mp3','rallyup':'music/03-rallyup.mp3','favhella':'music/05-favhella.mp3','vv_dangerous':'music/06-vv_dangerous.mp3','badhabit-phonk':'music/07-badhabit-phonk.mp3','psychopathic':'music/08-psychopathic.mp3','athon':'music/10-athon.mp3'})[slug]||'',url:source==='NCS'?'https://ncs.io/'+slug:'https://www.unminus.com/tracks/athon'}))
+const wave=[13, 99, 62, 17, 99, 81, 72, 64, 41, 52, 15, 61, 99, 74, 95, 78, 79, 41, 50, 59, 35, 13, 97, 85, 47, 91, 80, 32, 75, 31, 8, 67, 68, 71, 64, 78, 64, 56, 57, 46, 13, 11, 45, 93, 68, 61, 69, 47, 46, 42, 11, 14, 18, 92, 99, 82, 36, 14, 91, 73, 25, 34, 91, 67, 63, 39, 10, 83, 78, 77, 28, 81, 52, 47, 17, 18, 99, 78, 58, 67, 51, 66, 52, 58, 62, 32, 9, 13, 99, 99, 77, 74, 71, 85, 70, 66, 15, 84, 73, 56, 77, 50, 63, 57, 19, 10, 11, 9, 75, 83, 70, 85, 67, 73, 76, 47, 64, 56, 29, 8, 50, 96, 66, 58, 66, 57, 66, 12, 39, 79, 80, 43, 67, 57, 8, 74, 65, 76, 46, 12, 77, 76, 65, 32, 8, 73, 69, 47, 67, 76, 67, 20, 9, 61, 74, 69, 39, 51, 45, 22, 15, 72, 99, 87, 71, 44, 10, 88, 81, 64, 52, 80, 52, 35, 13, 48, 98, 88, 67, 72, 53, 46, 56, 62, 33, 8, 8, 97, 83, 81, 32, 57, 70, 81, 53, 69, 36, 13, 87, 65, 85, 40, 72, 79, 58, 67, 57, 11, 83, 67, 68, 54, 61, 37, 15, 81, 63, 79, 69, 25, 62, 32, 31, 8, 8, 69, 87, 84, 86, 20, 69, 61, 68, 62, 34, 16, 48, 44, 21, 6]
+$('bars').setAttribute('d',wave.map((v,i)=>'M'+i*4+' '+(100-v)/2+'h2.6v'+v+'h-2.6Z').join(' '))
+function cover(t){
+ const art=[
+  '<g transform="rotate(-30 50 50)">'+[0,1,2,3,4].map(i=>'<ellipse cx="50" cy="'+(17+i*16)+'" rx="46" ry="11"/>').join('')+'</g>',
+  Array.from({length:9},(_,i)=>'<ellipse cx="50" cy="50" rx="14" ry="49" transform="rotate('+20*i+' 50 50)"/>').join(''),
+  Array.from({length:8},(_,i)=>'<path transform="translate('+i*14+' 0)" d="M-65 110L-8 -10L-25 110Z"/>').join(''),
+  Array.from({length:6},(_,i)=>'<circle fill="none" stroke="#151518" stroke-width="5" cx="22" cy="75" r="'+(9+i*13)+'"/>').join(''),
+  '<path d="M0 0H50Q50 50 0 50ZM50 50Q50 0 100 0V50ZM0 50H50V100Q0 100 0 50ZM50 100Q50 50 100 50V100Z"/>',
+  Array.from({length:8},(_,i)=>'<rect width="65" height="65" fill="none" stroke="#151518" stroke-width="4" x="17" y="17" transform="rotate('+i*9+' 50 50)"/>').join(''),
+  '<path d="M0 0L45 28L50 0L61 34L100 0L76 45L100 50L70 60L100 100L57 72L50 100L37 66L0 100L25 53L0 50L31 40Z"/>',
+  Array.from({length:7},(_,i)=>'<path fill="none" stroke="#151518" stroke-width="8" transform="translate(0 '+(i*16-24)+')" d="M-10 30L34 1L62 30L110 1"/>').join(''),
+  '<path d="M0 10H86L10 90H100V70H50L100 18V0H0ZM0 25H50L0 77Z"/>',
+  Array.from({length:4},(_,i)=>'<circle cx="'+(25+i%2*50)+'" cy="'+(25+Math.floor(i/2)*50)+'" r="23"/>').join('')
+ ]
+ return '<svg viewBox="0 0 100 100" style="background:'+t.color+'"><g fill="#18191b">'+art[t.i]+'</g><circle cx="50" cy="50" r="8" fill="'+t.color+'"/><circle cx="50" cy="50" r="3" fill="#16171a"/></svg>'
+}
+const v=$('video'),a=new Audio(),library=new Map(),starts={1:16},durations={},offset=$('offset')
+let current=tracks[1],filter='全部',solo=false,dragging=false,loading=false,showSub=true,notice,db,manual=false,queue=[],musicUrl='',loadedSrc='',running=false
+function toast(s){$('toast').textContent=s;$('toast').hidden=false;clearTimeout(notice);notice=setTimeout(()=>$('toast').hidden=true,4000)}
+const has=t=>library.has(t.i)||!!t.file
+function rows(){
+ const shown=tracks.filter(t=>filter==='全部'||filter===t.group)
+ $('num').textContent=shown.length
+ $('count').textContent='可同步 '+tracks.filter(has).length+' / 10'
+ $('rows').innerHTML=shown.map(t=>'<div class="track '+(current===t?'active':'')+'"><button class="row" data-i="'+t.i+'" aria-pressed="'+(t===current)+'" title="'+(has(t)?'同步播放 · ':'未导入音频 · ')+t.id+' · '+t.title+' · '+t.artist+'"><span class="cover">'+cover(t)+'<span class="badge">'+icon('play')+'</span></span><span class="grow"><span class="name truncate">'+(has(t)?'<i class="ready"></i>':'')+t.title+'</span><span class="artist truncate">'+t.artist+'</span></span><span class="genre">'+t.genre+'<small>'+t.source+'</small></span><span class="bpm">'+t.bpm+'<small>BPM</small></span></button><a class="link buttonicon" aria-label="打开 '+t.title+' 原曲页" target="_blank" rel="noopener" href="'+t.url+'" title="打开 '+t.source+' 曲目页">'+icon('link',16)+'</a></div>').join('')
+}
+function info(){
+ const t=current,file=library.get(t.i)||(t.file?{name:t.file.split('/').pop()+'（内置）'}:null)
+ $('song').textContent=t.id+'　'+t.title
+ $('song').title=t.title+' · '+t.artist
+ $('info').textContent=t.source+' · '+t.genre+' · '+t.bpm+' BPM'
+ $('art').innerHTML=cover(t)
+ $('bpm').textContent=t.bpm+' BPM'
+ $('beat').textContent=(60/t.bpm).toFixed(2)+' 秒 / 拍'
+ $('note').textContent=t.desc+(file?'　已载入 '+file.name:t.source==='NCS'?'　原曲页请选择 Instrumental。':'')
+ $('one').textContent=has(t)?'更换音频':'导入此曲'
+ $('remove').hidden=!library.has(t.i)
+ $('open').href=t.url
+ $('mode').textContent=solo?'仅口播':file?'原曲试听 · '+t.bpm+' BPM':'仅口播 · 未导入原曲'
+ $('volume').disabled=$('solo').disabled=!file
+ $('solo').classList.toggle('on',solo)
+ $('solo').setAttribute('aria-pressed',solo)
+ offset.max=Math.max(0,(durations[t.i]||0)-40.36)
+ offset.disabled=!(+offset.max>0);$('zero').disabled=offset.disabled
+ offset.value=starts[t.i]||0
+ paint(offset)
+}
+function paint(el){
+ el.style.setProperty('--pc',(+el.value/(+el.max||1))*100+'%')
+ el.nextElementSibling.textContent=el===offset?(+el.value).toFixed(1)+' s':el.value+'%'
+}
+function levels(){
+ paint($('voice'));paint($('volume'))
+ v.volume=+$('voice').value/100
+ a.volume=+$('volume').value/100
+ a.muted=solo
+}
+function sync(force=false){
+ if(!musicUrl||!Number.isFinite(a.duration)||a.duration<=0)return
+ const target=(v.currentTime+(starts[current.i]||0))%a.duration
+ if(force||Math.abs(a.currentTime-target)>.09)a.currentTime=target
+}
+function playAudio(){
+ if(!musicUrl||solo||v.paused)return
+ if(a.paused)a.play().catch(e=>{if(e.name!=='AbortError'&&musicUrl)toast('音频未能播放，请检查文件格式或重试。')})
+}
+function attach(){
+ a.pause();const file=library.get(current.i)
+ if(musicUrl.startsWith('blob:'))URL.revokeObjectURL(musicUrl)
+ musicUrl=file?URL.createObjectURL(file):current.file||''
+ if(musicUrl){a.src=musicUrl;loadedSrc=a.src;a.loop=true;a.load()}
+ else{a.removeAttribute('src');a.load()}
+ info();rows();levels()
+}
+a.onloadedmetadata=()=>{
+ if(!musicUrl||a.currentSrc!==loadedSrc)return
+ durations[current.i]=a.duration;info();sync(true);playAudio()
+ if(a.duration<40.36)toast('音频短于口播，将循环播放。')
+}
+a.onerror=()=>{if(musicUrl){v.pause();toast('无法解码此文件，请更换有效音频。')}}
+function start(){
+ if(v.ended||v.currentTime>=40.35)v.currentTime=0
+ v.play().catch(e=>{if(e.name!=='AbortError')toast('请确认两个 MP4 与网页在同一目录，并用浏览器打开。')})
+ sync(true);playAudio()
+}
+function toggle(){v.paused?start():v.pause()}
+function select(t){
+ current=t;solo=false
+ v.pause();attach();v.currentTime=0;start()
+ if(!has(t))toast('这首还没有音频文件，先只播放口播。可以点「导入此曲」补上。')
+ else $('toast').hidden=true
+}
+$('rows').onclick=e=>{let row=e.target.closest('button[data-i]');if(row)select(tracks[+row.dataset.i])}
+$('tabs').onclick=e=>{
+ if(e.target.tagName!=='BUTTON')return
+ filter=e.target.textContent
+ for(const tab of $('tabs').children)tab.classList.toggle('sel',tab===e.target)
+ rows()
+}
+function transport(){
+ $('play').innerHTML=icon(v.paused?'play':'pause',20)
+ $('play').setAttribute('aria-label',v.paused?'播放':'暂停')
+ $('go').hidden=!v.paused
+}
+v.onplay=transport
+v.onplaying=()=>{running=true;sync(true);playAudio();transport()}
+v.onwaiting=()=>{running=false;a.pause()}
+v.onpause=()=>{running=false;a.pause();transport()}
+v.onseeking=()=>{running=false;a.pause()}
+v.onseeked=()=>{running=!v.paused;sync(true);playAudio()}
+v.ontimeupdate=()=>{if(running&&!v.seeking)sync()}
+v.onended=()=>{a.pause();transport()}
+v.onerror=()=>toast('没有找到粗剪，请把网页与视频放在同一个目录。')
+function progress(){
+ const t=v.currentTime||0,p=t/40.36*100+'%'
+ if(!dragging)$('seek').value=t
+ $('past').setAttribute('offset',p);$('next').setAttribute('offset',p);$('needle').style.left=p
+ $('time').textContent='00:'+t.toFixed(1).padStart(4,'0')
+ requestAnimationFrame(progress)
+}
+$('play').onclick=$('stage').onclick=toggle
+$('restart').onclick=()=>{v.currentTime=0;start()}
+$('seek').oninput=()=>{dragging=true;v.currentTime=+$('seek').value}
+$('seek').onchange=$('seek').onblur=()=>{dragging=false}
+$('solo').onclick=()=>{solo=!solo;levels();info();if(solo)a.pause();else{sync(true);playAudio()}}
+$('loop').onclick=()=>{v.loop=!v.loop;$('loop').classList.toggle('on',v.loop);$('loop').setAttribute('aria-pressed',v.loop)}
+$('full').onclick=()=>v.requestFullscreen?v.requestFullscreen():v.webkitEnterFullscreen()
+$('voice').oninput=$('volume').oninput=levels
+offset.oninput=()=>{starts[current.i]=+offset.value;paint(offset);sync(true)}
+$('zero').onclick=()=>{offset.value=0;offset.oninput()}
+$('swap').onclick=()=>{
+ if(loading)return
+ const t=v.currentTime,playing=!v.paused
+ loading=true;v.pause();showSub=!showSub
+ $('swap').textContent=showSub?'隐藏字幕':'显示字幕'
+ v.onloadedmetadata=()=>{v.currentTime=t;loading=false;if(playing)start()}
+ v.src=showSub?'口播-02黄字重音.mp4':'口播-粗剪.mp4'
+}
+document.addEventListener('keydown',e=>{
+ if($('assign').open||e.target.matches('input,select')||e.metaKey||e.ctrlKey)return
+ if(e.code==='Space'){e.preventDefault();toggle()}
+ if(['ArrowLeft','ArrowRight'].includes(e.code)){e.preventDefault();v.currentTime=Math.max(0,Math.min(40.35,v.currentTime+(e.code==='ArrowLeft'?-3:3)))}
+})
+function save(i,file){
+ if(!db){toast('此浏览器仅在当前页面保留文件。');return}
+ try{const s=db.transaction('files','readwrite').objectStore('files');const r=file?s.put(file,i):s.delete(i);r.onerror=()=>toast('保存失败，当前页面仍可试听。')}catch{toast('本次导入仅在当前页面有效。')}
+}
+function openDB(){
+ try{
+ const req=indexedDB.open('ai-editor-music-preview-v1',1)
+ req.onupgradeneeded=()=>req.result.createObjectStore('files')
+ req.onsuccess=()=>{
+  db=req.result
+  const cursor=db.transaction('files').objectStore('files').openCursor()
+  cursor.onsuccess=()=>{let c=cursor.result;if(c){if(!library.has(c.key))library.set(c.key,c.value);c.continue()}else if(library.size){if(library.has(current.i))attach();else rows()}}
+ }
+ }catch{}
+}
+function match(file){
+ const raw=file.name.toLowerCase().replace(/\.[^.]+$/,''),name=raw.replace(/[^a-z0-9]/g,'')
+ const t=tracks.find(t=>name.includes(t.key))
+ if(t)return t.i
+ const num=raw.match(/^(0[1-9]|10)(?:\D|$)/)
+ return num?+num[1]-1:-1
+}
+function importFiles(files,one=false){
+ const audio=[...files].filter(f=>f.type.startsWith('audio/')||/\.(wav|mp3|m4a|ogg|aac|flac|opus)$/i.test(f.name))
+ if(!audio.length)return toast('请选择本地音频文件。')
+ if(one){storeFiles([[current.i,audio[0]]]);return}
+ queue=audio.map(f=>[match(f),f])
+ $('choices').replaceChildren()
+ for(const [i,f] of queue){
+  let p=document.createElement('p'),s=document.createElement('select')
+  p.textContent=f.name;s.add(new Option('跳过此文件','-1'))
+  for(const t of tracks)s.add(new Option(t.id+' · '+t.title+(library.has(t.i)?' （替换）':''),t.i))
+  s.value=i;$('choices').append(p,s)
+ }
+ $('assign').showModal()
+}
+function storeFiles(entries){
+ if(!entries.length)return
+ const resume=!v.paused
+ for(const [i,file] of entries){library.set(i,file);delete durations[i];starts[i]=0;save(i,file)}
+ if(!entries.some(([i])=>i===current.i))current=tracks[entries[0][0]]
+ solo=false;attach()
+ if(resume)start()
+ toast('已导入 '+entries.length+' 首，点曲目即可与口播同步播放。')
+}
+$('confirm').onclick=()=>{
+ const entries=[...$('choices').querySelectorAll('select')].map((s,j)=>[+s.value,queue[j][1]]).filter(([i])=>i>=0)
+ if(new Set(entries.map(([i])=>i)).size!==entries.length){alert('有多个文件选中了同一首，请保留其中一个。');return}
+ $('assign').close();storeFiles(entries);queue=[]
+}
+$('cancel').onclick=()=>{$('assign').close();queue=[]}
+function picker(one){manual=one;$('files').multiple=!one;$('files').value='';$('files').click()}
+$('batch').onclick=()=>picker(false);$('one').onclick=()=>picker(true)
+$('files').onchange=e=>importFiles(e.target.files,manual)
+$('remove').onclick=()=>{
+ if(!confirm('从试听页移除此音频？原文件会保留。'))return
+ v.pause();library.delete(current.i);save(current.i,null);delete durations[current.i];delete starts[current.i];attach()
+}
+document.addEventListener('dragover',e=>{e.preventDefault();$('drop').hidden=false})
+document.addEventListener('dragleave',e=>{if(!e.relatedTarget)$('drop').hidden=true})
+document.addEventListener('drop',e=>{e.preventDefault();$('drop').hidden=true;importFiles(e.dataTransfer.files)})
+document.addEventListener('click',e=>{if(e.target.closest('a[target]'))v.pause()})
+attach();transport();progress();openDB()
+</script></html>

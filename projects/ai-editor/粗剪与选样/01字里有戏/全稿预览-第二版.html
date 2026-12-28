@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>01 字里有戏 · 全稿第二版</title>
+<link rel="stylesheet" href="工程/full.css">
+<style>
+#chapters{grid-template-rows:repeat(10,minmax(39px,1fr))}
+#chapters button.updated span:after{content:"重剪";display:inline-block;vertical-align:middle;font-size:11px;font-weight:500;line-height:17px;margin-left:10px;padding:0 5px;border-radius:4px;color:#ffcf83;background:#382e22}
+#compare[aria-pressed=true]{background:var(--amber);color:#131211}
+#chapters button span{flex-shrink:0}
+@media(max-width:920px){aside{height:420px}#chapters{grid-template-rows:repeat(10,minmax(35px,1fr))}}
+@media(max-width:660px){.brand span{display:none}.control{gap:5px}.control .chip{font-size:12px;gap:4px;padding:8px 9px}.control svg{display:none}.brand{gap:6px}.brand svg{width:22px}}
+@media(max-width:380px){.control .chip{padding:8px 6px}.brand svg{display:none}}
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="display:none">
+<symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M6 4Q6 2 8 3L21 11Q22.6 12 21 13L8 21Q6 22 6 20Z"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M5 3h5v18H5zM14 3h5v18h-5z"/></symbol>
+<symbol id="expand" viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></symbol>
+<symbol id="next" viewBox="0 0 24 24"><path d="M6 5l10 7-10 7z"/><path d="M19 5v14" stroke-width="2.5"/></symbol>
+<symbol id="music" viewBox="0 0 24 24"><path d="M8 17V5l12-2v12M8 9l12-2"/><ellipse cx="5" cy="18" rx="3.2" ry="2.5"/><ellipse cx="17" cy="16" rx="3.2" ry="2.5"/></symbol>
+<symbol id="sound" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 9q3 3 0 6M19 5q6 7 0 14"/></symbol>
+<symbol id="mute" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 9l6 6m0-6-6 6"/></symbol>
+<symbol id="repeat" viewBox="0 0 24 24"><path d="M4 11V9a4 4 0 0 1 4-4h11m-3-3 3 3-3 3M20 13v2a4 4 0 0 1-4 4H5l3 3m-3-3 3-3"/></symbol>
+<symbol id="queue" viewBox="0 0 24 24"><path d="M3 5h17M3 11h9M3 17h6"/><path d="M15 11v10l7-5z" fill="currentColor" stroke-width="1"/></symbol>
+<symbol id="compare-icon" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M12 2v20M5 9h3m8 6h3"/></symbol>
+<symbol id="replay" viewBox="0 0 24 24"><path d="M4 5v6h6M4 11a8.5 8.5 0 1 1 2 7"/></symbol>
+</svg>
+<main>
+<header>
+ <div class="brand"><svg viewBox="0 0 36 36" aria-hidden="true"><rect x="2" y="2" width="32" height="32" rx="8" fill="currentColor"/><g fill="#20180c"><path d="M8 10h4l-4 6H5zm7 0h5l-4 6h-5zm8 0h5l-4 6h-5zm8 0v6h-4Z"/><path d="M6 19h24v7H6z"/></g><path fill="currentColor" d="M9 21h9v2H9z"/></svg><h1>字里有戏</h1><span id="edition">全稿 · 第二版</span></div>
+ <div class="control">
+   <button id="compare" title="同一帧切换版本（B）" class="chip" aria-pressed="false">对比原版</button>
+   <button id="fromCut" class="chip"><svg><use href="#play"/></svg><span>只看三处</span></button>
+   <button id="fromStart" class="chip primary"><svg><use href="#replay"/></svg>从头播放</button>
+ </div>
+</header>
+<div class="layout">
+ <section id="deck" aria-label="全稿播放器">
+  <div id="picture">
+   <video hidden muted preload="auto" id="film" playsinline disablepictureinpicture src="../口播-粗剪.mp4"></video>
+   <audio hidden preload="auto" id="mix" src="../配乐预览/口播-配乐-HideYourHeart-低16LU.mp4"></audio>
+   <canvas id="stage" width="1920" height="1080" role="button" tabindex="0" aria-label="点击画面播放或暂停"></canvas>
+   <div id="notice" role="status">正在载入口播…</div>
+  </div>
+  <div class="transport">
+   <button id="toggle" aria-label="播放" title="播放或暂停（空格）"><svg><use href="#play"/></svg></button>
+   <button id="prev" title="上一帧（←）" aria-label="上一帧"><svg><use href="#next"/></svg></button>
+   <button id="nextFrame" title="下一帧（→）" aria-label="下一帧"><svg><use href="#next"/></svg></button>
+   <time id="now">00.00</time>
+   <label id="wave" title="拖动定位 · 上方短线为音乐拍点"><canvas id="track"></canvas><input aria-label="播放进度" type="range" min="0" max="1009" step="1" value="0" id="seek"></label>
+   <time class="end">40.36</time>
+   <button id="loop" title="本段循环（L）" aria-pressed="false" aria-label="本段循环"><svg><use href="#repeat"/></svg></button>
+   <button id="rate" title="切换播放速度">1×</button>
+   <button id="volume" title="静音（M）" aria-label="静音"><svg><use href="#sound"/></svg></button>
+   <button id="full" title="全屏（F）" aria-label="全屏"><svg><use href="#expand"/></svg></button>
+  </div>
+ </section>
+ <aside>
+  <div id="tabs" role="group" aria-label="审片工具">
+    <button data-tab="chapters" aria-pressed="true">分段</button>
+    <button data-tab="words" aria-pressed="false">台词</button>
+    <button data-tab="notes" aria-pressed="false">批注<span id="quantity"></span></button>
+  </div>
+  <section id="chapters" class="panel"></section>
+  <section id="words" class="panel" hidden></section>
+  <section id="notes" class="panel" hidden>
+    <div id="actions"><span id="status">仅存本机</span><button id="copy">复制全部</button></div>
+    <div id="remarks"></div>
+  </section>
+ </aside>
+ <div class="noteBar">
+   <button id="add"><svg viewBox="0 0 24 24"><path d="M3 4h18v13H9l-5 4v-4H3zM7 9h10M7 13h6"/></svg>写批注</button>
+   <time id="position"></time><span id="line"></span>
+ </div>
+ <div class="meta"><svg><use href="#music"/></svg>Hide Your Heart<span>从第 16 秒起</span></div>
+</div>
+<footer><div class="keys"><kbd>空格</kbd>播放 / 暂停 <kbd>← →</kbd>逐帧 <kbd>L</kbd>循环本段 <kbd>N</kbd>批注 <kbd>F</kbd>全屏 <kbd>B</kbd>对比原版</div>
+ <a href="全稿预览.html" target="_blank" rel="noopener">打开第一版全稿 ↗</a></footer>
+</main>
+<dialog id="editor"><form id="noteForm">
+ <div class="head"><b>写批注</b><time id="at"></time></div><p id="quote"></p>
+ <textarea rows="4" id="noteText" placeholder="这一帧想怎么改？" maxlength="2000" required></textarea>
+ <div class="buttons"><button type="button" id="cancel" class="chip">取消</button><button type="submit" class="chip primary">保存批注</button></div>
+</form></dialog>
+<script src="工程/timing.js"></script><script src="工程/silhouette.js"></script>
+<script src="工程/sources.js"></script><script src="工程/第二版/opening.js"></script>
+<script src="工程/第二版/author.js"></script><script src="工程/第二版/desk.js"></script>
+<script src="工程/第二版/reveal.js"></script><script src="工程/第二版/film.js"></script>
+<script src="工程/第二版/slate.js"></script><script src="工程/第二版/player.js"></script>
+</body></html>

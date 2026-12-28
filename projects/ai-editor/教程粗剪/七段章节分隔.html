@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>剪辑教程 · 七段章节分隔</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--y:#ffda20;font-family:"PingFang SC","Microsoft YaHei",sans-serif;background:#18191b;color:#fcfcfa}
+body{margin:0}button{font:inherit;background:none;color:inherit;border:0;padding:0;cursor:pointer;text-align:left}
+button:focus-visible,button:hover{outline:2px solid var(--y);outline-offset:2px}
+main{max-width:1440px;padding:28px 3vw 42px;margin:auto}
+header,footer{display:flex;align-items:baseline;gap:12px;justify-content:space-between;flex-wrap:wrap}
+h1{font-size:clamp(20px,2.4vw,32px);letter-spacing:-.045em;margin:0 0 18px}
+header span,footer{font-size:14px;color:#c1c2c5}
+footer{padding-top:20px}a{color:var(--y)}
+#grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.frame,.note{display:block;position:relative;aspect-ratio:16/9;container-type:inline-size;isolation:isolate;overflow:hidden;width:100%}
+.frame{background:radial-gradient(ellipse 65% 90% at 75% 37%,#191919 1%,#090909 43%,transparent 84%),linear-gradient(132deg,#141414,#020202 58%);color:#faf9f4}
+.num{position:absolute;top:14%;left:8.5%;display:flex;align-items:center;gap:1.4cqw;color:var(--y);font:800 5.3cqw/.92 "Helvetica Neue",Arial,sans-serif;letter-spacing:-.045em;font-variant-numeric:tabular-nums}
+.num:before{content:"";width:4.6cqw;height:3.7cqw;background:repeating-linear-gradient(90deg,var(--y) 0 1.05cqw,transparent 1.05cqw 1.71cqw);transform:skew(-21deg);margin-right:.4cqw}
+.word{position:absolute;top:30%;left:7.25%;font-weight:900;font-size:17.6cqw;line-height:1.1;letter-spacing:-.045em;-webkit-text-stroke:.42cqw}
+.object{position:absolute;width:40%;height:auto;aspect-ratio:1;right:6.4%;top:6%;background-image:url('章节分隔/章节物件.png');background-size:200% 400%;mix-blend-mode:screen;mask-image:linear-gradient(90deg,transparent,black 3.5%,black 97%,transparent)}
+.frame[data-id="1"] .object{width:37%;right:8%;top:7%}
+.frame[data-id="3"] .object{width:45%;right:5%;top:2%}
+.frame[data-id="4"] .object{width:41%;right:6%;top:5%}
+.rail{position:absolute;left:8%;right:8%;bottom:8.4%;display:grid;grid-template-columns:repeat(7,1fr);gap:.85cqw}
+.rail span{font-size:2.5cqw;letter-spacing:.08em;text-align:center;line-height:1.15;font-weight:550;color:#999;border-top:.42cqw solid #404040;padding-top:1.6cqw}
+.rail .done{color:#c3c3c1;border-color:#9a9a94}
+.rail .here{position:relative;color:var(--y);font-weight:800;border-color:var(--y);-webkit-text-stroke:.06cqw}
+.rail .here:before{content:"";width:.78cqw;height:1.9cqw;position:absolute;left:50%;top:-1.13cqw;background:var(--y);box-shadow:0 0 1.3cqw #ffd60055}
+.note{background:#f4f2eb;color:#121212;padding:0}
+.page{position:absolute;inset:7% 6%;display:flex;flex-direction:column;justify-content:space-between}
+h2{font-size:3.3cqw;display:flex;align-items:center;justify-content:space-between;margin:0;letter-spacing:-.03em}
+h2 small{font-size:2.05cqw;color:#666;font-weight:500;letter-spacing:0}
+.row{display:grid;grid-template-columns:21% 13% 1fr;align-items:center;border-top:1px solid #0002;font-size:2.45cqw;line-height:1.7;padding-top:.5cqw;white-space:nowrap}
+.row time{font:500 2.38cqw/1 Menlo,monospace;color:#565653}
+.row b{font-weight:800}
+dialog{border:0;padding:0;background:#171719;width:min(1200px,96vw,calc((100dvh - 158px)*16/9));max-width:96vw;max-height:98dvh;color:inherit;margin:auto}
+dialog::backdrop{background:#080809f7}
+#detail{padding:16px 18px;font-size:clamp(13px,1.45vw,18px);line-height:1.6}
+#detail b{color:var(--y);margin-right:14px}
+#detail small{display:block;color:#bbb;margin-top:4px}
+nav{display:flex;justify-content:space-between;font-size:14px;padding:12px 18px}
+nav button{padding:2px 6px}
+nav button:disabled{opacity:.35;pointer-events:none}
+@media(max-width:720px){#grid{grid-template-columns:1fr}header span{margin-bottom:14px}main{padding:16px 12px}h1{margin-bottom:0}header{gap:6px}dialog{width:96vw}}
+@media (orientation:landscape) and (max-height:500px){dialog{width:min(96vw,150vh)}#detail{display:none}}
+</style>
+<main>
+<header><h1>剪辑教程 · 七段章节分隔</h1><span>点击任一画面放大，按 ← → 切换章节</span></header>
+<div id="grid"></div>
+<footer><span>时码沿用教程粗剪。先看完五组改稿，再进入「完成」。</span><a href="五处改稿.html">查看五组改稿 ↗</a></footer>
+</main>
+<dialog id="big" aria-label="章节分隔预览">
+<nav><button id="back">← 上一章</button><button id="closeCard">返回总览　×</button><button id="next">下一章 →</button></nav>
+<div id="slide"></div><div id="detail"></div></dialog>
+<script src="章节分隔/章节点.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+function frame(idx,clickable){
+ const n=idx+1,e=document.createElement(clickable?'button':'div');
+ e.className='frame';e.dataset.id=n;
+ e.setAttribute('aria-label','第'+n+'章 '+cues[idx].name);
+ e.innerHTML='<span class="num">0'+n+'</span><span class="word">'+cues[idx].name+'</span>'+
+ '<span class="object" style="background-position:'+(n%2)*100+'% '+Math.floor(n/2)*100/3+'%"></span>'+
+ '<span class="rail">'+cues.map((c,i)=>'<span class="'+(i<idx?'done':i===idx?'here':'')+'">'+c.name+'</span>').join('')+'</span>';
+ if(clickable)e.onclick=()=>focusCard(idx);
+ return e
+}
+cues.forEach((c,i)=>$('grid').append(frame(i,true)));
+const note=document.createElement('aside');note.className='note';
+note.innerHTML='<div class="page"><h2>口播衔接点<small>原字幕时码　/　仅供对照</small></h2>'+cues.map(c=>'<div class="row"><time>'+c.time+'</time><b>'+c.name+'</b><span>'+c.quote+'</span></div>').join('')+'</div>';
+$('grid').append(note);
+let idx=0;
+function focusCard(i){
+ if(i<0||i>=cues.length)return;
+ idx=i;const c=cues[i];
+ $('slide').replaceChildren(frame(i,false));
+ let sub='接下句「'+c.after+'」';
+ if(i===5)sub='接五组改稿对比，播放完再进入「完成」。';
+ if(i===6)sub='接在五组改稿之后。这里收束剪辑流程，后面继续讲复盘和审美判断。';
+ $('detail').innerHTML='<b>'+c.time+'</b>'+c.quote+'<small>'+sub+'</small>';
+ $('back').disabled=i===0;$('next').disabled=i===6;
+ if(!$('big').open)$('big').showModal()
+}
+$('closeCard').onclick=()=>$('big').close();
+$('back').onclick=()=>focusCard(idx-1);$('next').onclick=()=>focusCard(idx+1);
+document.addEventListener('keydown',e=>{if($('big').open&&['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();focusCard(idx+(e.key==='ArrowLeft'?-1:1))}})
+</script></html>

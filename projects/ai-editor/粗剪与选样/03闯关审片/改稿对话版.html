@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>03 剪辑闯关记 · 实时审片</title>
+<link rel="stylesheet" href="../风格实验/player.css">
+<link rel="stylesheet" href="改稿对话版工程/live.css">
+</head>
+<body>
+<svg style="display:none" xmlns="http://www.w3.org/2000/svg">
+<symbol id="go" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M6 4Q6 2 8 3L21 11Q22.4 12 21 13L8 21Q6 22 6 20Z"/></symbol>
+<symbol id="hold" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M5 4h5v16H5zm9 0h5v16h-5z"/></symbol>
+<symbol id="next" viewBox="0 0 24 24"><path d="M6 5l10 7-10 7z" fill="currentColor"/><path d="M19 5v14" stroke-width="2.5"/></symbol>
+<symbol id="sound" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 9q3 3 0 6M19 5q6 7 0 14"/></symbol>
+<symbol id="mute" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 9l6 6m0-6-6 6"/></symbol>
+<symbol id="expand" viewBox="0 0 24 24"><path d="M3 9V4h5m8 0h5v5m0 6v5h-5m-8 0H3v-5"/></symbol>
+<symbol id="queue" viewBox="0 0 24 24"><path d="M3 6h15M3 12h9M3 18h7"/><path d="M16 11l6 4.6-6 4.4z" fill="currentColor"/></symbol>
+<symbol id="replay" viewBox="0 0 24 24"><path d="M4 11a8 8 0 1 1 1 6M4 4v7h7"/></symbol>
+
+<symbol id="repeat" viewBox="0 0 24 24"><path d="M3 11V9a4 4 0 0 1 4-4h13m-3-3 3 3-3 3M21 13v2a4 4 0 0 1-4 4H4m3-3-3 3 3 3"/></symbol>
+<symbol id="note" viewBox="0 0 24 24"><path d="M20 4H4v14h4v4l5-4h7zM8 9h8m-8 4h5"/></symbol>
+<symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H4v13h1"/></symbol>
+</svg>
+<main>
+<header>
+  <div class="brand"><canvas id="avatar" width="64" height="72" aria-hidden="true"></canvas><b>03</b><h1>剪辑闯关记</h1><span class="project">完整审片</span></div>
+  <div class="ready"><i></i>上次预览</div>
+</header>
+<div class="layout">
+  <section id="deck" aria-label="完整片子">
+    <div id="picture">
+      <video playsinline preload="auto" disablepictureinpicture id="film" src="../配乐预览/口播-配乐-HideYourHeart-低16LU.mp4"></video>
+      <canvas id="stage" width="1920" height="1080" aria-label="03 剪辑闯关记，点击播放或暂停"></canvas>
+      <div id="notice" role="status">正在载入口播和录屏…</div>
+    </div>
+    <div class="transport">
+      <button id="play" aria-label="播放" title="播放或暂停（空格）"><svg><use href="#go"/></svg></button>
+      <button id="prev" class="reverse" aria-label="上一帧" title="上一帧（←）"><svg><use href="#next"/></svg></button>
+      <button id="forward" aria-label="下一帧" title="下一帧（→）"><svg><use href="#next"/></svg></button>
+      <time id="now">00.00</time>
+      <div id="wave" title="拖动定位，上方短线为音乐瞬态"><canvas id="track"></canvas><input type="range" id="seek" min="0" max="1008" step="1" value="0" aria-label="逐帧定位"></div>
+      <time class="end">40.36</time>
+      <button id="speed" title="切换播放速度">1×</button>
+      <button id="volume" aria-label="静音" title="静音（M）"><svg><use href="#sound"/></svg></button>
+      <button id="fullscreen" aria-label="全屏" title="全屏（F）"><svg><use href="#expand"/></svg></button>
+    </div>
+  </section>
+  <aside>
+    <div class="tabs">
+      <button data-tab="sections" aria-pressed="true">分段</button>
+      <button data-tab="advice" aria-pressed="false">审阅意见</button>
+      <button data-tab="notes" aria-pressed="false">我的批注<span id="count"></span></button>
+    </div>
+    <div id="sections" class="panel">
+      <div class="sub"><span>点击跳转播放</span><button id="repeatBtn" aria-pressed="false" title="循环当前段（L）"><svg><use href="#repeat"/></svg>单段循环</button></div>
+      <div id="blocks"></div>
+    </div>
+    <div id="advice" class="panel" hidden>
+      <div class="sub"><span>本轮已改 · 点击查看</span><a href="改前预览.html" target="_blank" rel="noopener">查看改前版 ↗</a></div>
+      <div id="picks"></div>
+    </div>
+    <div id="notes" class="panel" hidden>
+      <div class="sub"><span id="saved">仅保存在本机浏览器</span><button id="copyBtn"><svg><use href="#copy"/></svg>复制全部</button></div>
+      <div id="remarks"></div>
+    </div>
+  </aside>
+  <form id="add">
+    <svg><use href="#note"/></svg>
+    <label id="stamp" for="memo">00.00</label>
+    <input maxlength="600" id="memo" type="text" autocomplete="off" aria-label="当前帧批注" placeholder="在这一帧写下修改意见…">
+    <button id="save" type="submit" disabled>添加批注</button>
+  </form>
+</div>
+<footer>
+  <div><svg viewBox="0 0 24 24"><path d="M3 10v4m4-8v12m5-15v18m5-14v10m4-7v4"/></svg><b>Hide Your Heart</b><span>从 00:16 起</span></div>
+  <div class="keys"><kbd>空格</kbd> 播放 / 暂停 <kbd>← →</kbd> 逐帧 <kbd>L</kbd> 循环 <kbd>N</kbd> 批注 <kbd>F</kbd> 全屏</div>
+</footer>
+</main>
+<script>window.styles={}</script>
+<script src="改稿对话版工程/edit.js"></script>
+<script src="改稿对话版工程/rhythm.js"></script>
+<script src="改稿对话版工程/intro.js"></script>
+<script src="改稿对话版工程/tail.js"></script>
+<script src="改稿对话版工程/screen.js"></script>
+<script src="改稿对话版工程/review.js"></script>
+<script src="改稿对话版工程/live.js"></script>
+</body>
+</html>

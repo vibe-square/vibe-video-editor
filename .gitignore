@@ -1,0 +1,60 @@
+# 本机环境与工具缓存
+.DS_Store
+._*
+Thumbs.db
+.env
+.env.*
+!.env.example
+!.env.*.example
+node_modules/
+.venv/
+__pycache__/
+*.py[cod]
+.cache/
+*.log
+
+# 口播、录屏、配乐、混音与打包交付物
+*.[mM][oO][vV]
+*.[mM][pP]4
+*.[mM]4[vV]
+*.[mM][kK][vV]
+*.[wW][eE][bB][mM]
+*.[wW][aA][vV]
+*.[mM][pP]3
+*.[mM]4[aA]
+*.[aA][aA][cC]
+*.[fF][lL][aA][cC]
+/projects/**/*.[zZ][iI][pP]
+/projects/**/*.7z
+/projects/**/*.tar.gz
+
+# 每期共用的本地目录。收录包可能含人像、原始提示词和本机路径。
+.motion-collect/
+/projects/*/素材/
+/projects/*/成片/*
+!/projects/*/成片/*.md
+/projects/*/.work/*
+!/projects/ai-editor/.work/export_v05_4k.js
+!/projects/ai-editor/.work/verify_v05_4k_mp4.py
+
+# 自动提取的画面与验收资料。保留项目代码、字幕、时间线和署名文件。
+/projects/**/取帧/
+/projects/**/取帧[0-9]*/
+/projects/**/原片取帧/
+/projects/**/验收截图*/
+/projects/**/历史截图/
+/projects/**/字幕样张/
+/projects/**/录屏/
+/projects/**/底片/
+/projects/**/屏幕/
+/projects/**/*接触图*/*.jpg
+/projects/**/*接触图*/*.png
+/projects/**/*接触图*.jpg
+/projects/**/*接触图*.png
+/projects/**/字幕样式对比.jpg
+
+# 第一期的设计样图、逐帧人物遮罩与含本机用户名的历史报告
+/projects/ai-editor/教程粗剪/章节分隔*/*.png
+/projects/ai-editor/教程粗剪/章节分隔*/*.jpg
+/projects/ai-editor/粗剪与选样/*/工程/silhouette.js
+/projects/ai-editor/教程粗剪/整片说明-0[23].md

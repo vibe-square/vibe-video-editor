@@ -1,0 +1,49 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>AI 剪辑实操 · 整片 03</title>
+<style>
+*{box-sizing:border-box}body{background:#101316;color:#f5f2eb;margin:0;font:14px/1.5 "PingFang SC",sans-serif;color-scheme:dark}main{width:min(95vw,1480px,calc((100dvh - 171px) * 16 / 9));margin:auto}header,nav,footer{display:flex;align-items:center;gap:14px}header,footer{justify-content:space-between}header{height:54px}h1{font-size:17px;font-weight:650;letter-spacing:.035em}h1 span{font-size:11px;color:#f79165;border:1px solid #754130;padding:2px 5px;margin-left:8px}#picture{position:relative;background:black;display:grid;place-items:center;aspect-ratio:16/9}
+#screen{width:100%;height:auto;display:block;cursor:pointer}
+#picture:fullscreen,.expanded #picture{background:black;position:fixed;inset:0;width:100vw;height:100dvh;z-index:2}#picture:fullscreen #screen,.expanded #screen{width:min(100vw,177.77dvh)}
+#notice{position:absolute;text-align:center;color:#e9c6af}nav{min-height:51px}select,button{font:inherit;color:inherit;background:none;border:0;padding:4px 0;cursor:pointer}option{background:#12161b}select{max-width:45vw}button:hover,button[aria-pressed=true],button.at{color:#ff9162}
+#seek{width:0;flex:1;appearance:none;border-radius:4px;margin:0;height:4px;background:linear-gradient(90deg,#ff8050 var(--p),#43464a var(--p));cursor:pointer}
+#seek::-webkit-slider-thumb{appearance:none;background:white;width:12px;height:12px;border-radius:50%}#time{font:12px Menlo,monospace;color:#d1d1d2}#play{font-weight:700;width:24px;font-size:17px}#big{font-size:22px}
+#links{display:flex;gap:7px;overflow-x:auto;scrollbar-width:thin}
+#links button{font-size:13px;background:#21262b;white-space:nowrap;padding:6px 10px;border-radius:4px;flex:1}
+footer{font-size:12px;color:#a6abb1;margin-top:10px;gap:5px}a{color:inherit;text-decoration:none}#words{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}footer a{white-space:nowrap}
+@media(max-width:950px),(max-height:660px){main{width:96vw}nav{gap:7px}#time{font-size:10px}h1{font-size:14px}header{height:44px}#loop{font-size:12px}footer{flex-wrap:wrap}#words{width:100%}}
+@media(max-width:620px){#before,#after,h1 span{display:none}#time{max-width:54px;overflow:hidden;white-space:nowrap}}
+</style>
+<main>
+<header><h1>AI 剪辑实操<span>整片 03</span></h1><select id="chap" aria-label="定位章节"></select></header>
+<section id="picture"><canvas id="screen" width="1920" height="1080" aria-label="教程整片 03"></canvas><div id="notice">正在准备片头与教程 03…</div></section>
+<nav><button id="play" aria-label="播放">▶</button><button id="before" title="上一节">❮</button><button id="after" title="下一节">❯</button><input id="seek" type="range" value="0" min="0" step="1" aria-label="时间线"><span id="time"></span><select id="rate" aria-label="速度"><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2">2×</option></select><button id="loop">循环本节</button><button id="big" aria-label="全屏">⛶</button></nav>
+<div id="links"></div><footer><span id="words"></span><a href="教程整片-03.srt">整片字幕 03 ↗</a><a href="整片工程/逐句对照-03.csv">逐句对照 03 ↗</a><a href="整片说明-03.md">03 说明 ↗</a></footer>
+</main>
+<video id="tutor" playsinline muted preload="auto" disablepictureinpicture src="教程口播-粗剪01.mp4" style="position:fixed;width:1px;height:1px;opacity:.001;bottom:0;left:0"></video>
+<audio id="master" preload="auto" src="整片工程/审片音轨-03.wav"></audio>
+<canvas id="rail" hidden></canvas>
+<script>window.addEventListener('error',e=>{let o=document.getElementById('notice');o.hidden=false;o.textContent='加载出错，请检查本地文件或 WebGL 支持。'})</script>
+<script src="五处改稿/分镜.js"></script>
+<script src="../粗剪与选样/01字里有戏/工程/timing.js"></script>
+<script src="../粗剪与选样/01字里有戏/工程/silhouette.js"></script>
+<script src="../粗剪与选样/01字里有戏/工程/sources.js"></script>
+<script src="../粗剪与选样/电影感试映/工程/1-红叉版.js"></script>
+<script>window.redCross=window.films[1];window.styles={};</script>
+<script src="../粗剪与选样/01字里有戏/工程/第二版/opening.js"></script>
+<script src="../粗剪与选样/01字里有戏/工程/第二版/author.js"></script>
+<script src="../粗剪与选样/01字里有戏/工程/第二版/desk.js"></script>
+<script src="../粗剪与选样/01字里有戏/工程/第二版/reveal.js"></script>
+<script src="../粗剪与选样/01字里有戏/工程/第二版/film.js"></script>
+<script src="../粗剪与选样/01字里有戏/工程/第二版/slate.js"></script>
+<script src="../粗剪与选样/03闯关审片/实时工程/intro.js"></script>
+<script src="../粗剪与选样/03闯关审片/实时工程/tail.js"></script>
+<script src="../粗剪与选样/01字里有戏/工程/第三版/paper.js"></script>
+<script src="../粗剪与选样/01字里有戏/工程/第三版/cuts.js"></script>
+<script src="整片工程/旧镜头.js"></script>
+<script src="整片工程/素材索引-03.js"></script>
+<script src="整片工程/段落-03.js"></script>
+<script src="整片工程/波形-03.js"></script>
+<script src="整片工程/七站.js"></script>
+<script src="整片工程/画面-03.js"></script>
+<script src="整片工程/播放-03.js"></script>
+</html>
