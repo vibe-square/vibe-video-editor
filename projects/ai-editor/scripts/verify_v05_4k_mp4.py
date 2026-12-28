@@ -10,7 +10,7 @@ import os, json, math, struct, wave, subprocess
 import numpy as np
 from PIL import Image
 
-ROOT = os.path.abspath("projects/ai-editor")
+ROOT = os.path.dirname(os.path.dirname(os.path.realpath(__file__)))
 MP4 = os.path.join(ROOT, "成片/AI剪辑视频基础教程-4K.mp4")
 WAV05 = os.path.join(ROOT, "教程粗剪/整片工程/审片音轨-05.wav")
 MOUTH_MP4 = os.path.join(ROOT, "粗剪与选样/口播-02黄字重音.mp4")
@@ -19,6 +19,7 @@ SHOTS_OUT = os.path.join(ROOT, "成片/验收截图4K")
 WORK = os.path.join(ROOT, ".work/export_v05_4k")
 SR = 48000
 SPF = 1920
+os.makedirs(WORK, exist_ok=True)
 os.makedirs(SHOTS_OUT, exist_ok=True)
 
 def run_json(cmd):

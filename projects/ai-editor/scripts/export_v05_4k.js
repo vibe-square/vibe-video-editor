@@ -13,8 +13,7 @@ const path = require("path");
 const vm = require("vm");
 const { spawn, execFileSync } = require("child_process");
 
-const ROOT = process.cwd();
-const AI_DIR = path.join(ROOT, "projects/ai-editor");
+const AI_DIR = path.resolve(__dirname, "..");
 const BASE = path.join(AI_DIR, "教程粗剪");
 const WORK = path.join(AI_DIR, ".work/export_v05_4k");
 const CHUNKS_DIR = path.join(WORK, "chunks");
